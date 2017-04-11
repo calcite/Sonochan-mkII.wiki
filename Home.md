@@ -10,7 +10,7 @@ The basic idea of SMkII is to provide two following functions:
 
 Usual audio recording/playback tools such as [Audacity](http://www.audacityteam.org/) can be used to play/record audio on SMkII. Obviously, to fulfill (1.), SMkII in adaptive CLK mode may deliberately introduce jitter, therefore it's not suitable for analog-domain measurements.
 
-To a PC-Based OS, SMkII looks like a standard USB Audio device. To a DUT, SMkII looks like an I2S signal source or sink.
+To a PC-Based OS, SMkII looks like a standard USB Audio device. To a device under test (DUT), SMkII looks like an I2S signal source or sink.
 
 ## Features
 

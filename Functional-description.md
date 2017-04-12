@@ -27,6 +27,8 @@ There are few basic functional blocks inside SMkII which it's user should unders
 14. **Volume control** - allows adjustment of headphone output volume in range -79 to 0 dB
 15. **Headphone output** - stereo output with heaphone driver for quick check of the test signals. RX/TX switch (2.) can be used to select source of this signal.
 
+### Status LCD description
+
 [[https://github.com/calcite/Sonochan-mkII/blob/master/DOC/drawings/lcd_schema.png|alt=LCD description]]
 
 1. **Logical number of the SMkII unit** - this number is configurable via the configuration tool. See [detailed description below](#multiunit-use-with-logical-numbering).
@@ -40,18 +42,29 @@ There are few basic functional blocks inside SMkII which it's user should unders
 
 ### Utility signals
 
-Apart from the usual I2S signals, SMkII provides several additional signals which can be useful for controlling DUT or being controlled by DUT. They are however not important for basic I2S signal input/output operation and thus can be safely ignored if there is no use for them in the measurement system. In such case, just make sure those signals are set to Hi-Z in the configuration settings.
+Apart from the usual I2S signals, SMkII provides several additional signals which can be useful for controlling DUT or being controlled by DUT. 
 
-Those signals are:
+They are however not important for basic I2S signal input/output operation and thus can be safely ignored if there is no use for them in the measurement system. In such case, just make sure those signals are set to Hi-Z in the configuration settings.
 
-* **I2S Reset** - Typically it's used to drive a RST pin in the DUT Codec IC. Can be set as input or output. In case of input, signal level change has no effect on SMkII function, but can be read out using the control utility.
-* **Mute** - Typically it's used to drive a Mute pin on Codec IC's. Can be set as input or output. In case of input, signal level change has no effect on SMkII function, but can be read out using the control utility.
+#### I2S Reset
+
+Typically it's used to drive a RST pin in the DUT Codec IC. Can be set as input or output. In case of input, signal level change has no effect on SMkII function, but can be read out using the control utility.
+
+#### Mute
+
+Typically it's used to drive a Mute pin on Codec IC's. Can be set as input or output. In case of input, signal level change has no effect on SMkII function, but can be read out using the control utility.
 
 ### Isolated inputs/outputs
+
 As SMkII input/output signals are galvanically isolated, it's necessary to provide 3.3V power for the isolated part of the circuit. For fully isolated operation, this power needs to be drawn from the DUT. 
+
 In case DUT doesn't provide power, it's possible to power the isolated circuit from SMkII internal power source and the GND and 3.3V power line become connected to DUT. In this case the isolation is no longer achieved and it's possible to experience ground loops or USB-related GND noise, depending on the DUT's own circuitry and power source. 
 
 ### Multi-unit use with logical numbering
 
-Several SMkIIs can be connected to the same PC to create a multi-channel measurement setup. In such setup, it's possible to run each SMkII with different configuration settings (e.g. one as I2S Master and second as I2S slave) but still in the same multi-channel audio editor. To be able to distinguish between individual units for both configuration and also channel assignment in the audio editor, each unit must be assigned an unique number This number can be assigned in the configuration tool. It's expected that the initial assignment of id number will be done when only one SMkII is connected to the PC at a time.
+Several SMkIIs can be connected to the same PC to create a multi-channel measurement setup. In such setup, it's possible to run each SMkII with different configuration settings (e.g. one as I2S Master and second as I2S slave) but still in the same multi-channel audio editor. 
+
+To be able to distinguish between individual units for both configuration and also channel assignment in the audio editor, each unit must be assigned an unique number. This number can be assigned in the configuration tool. 
+
+It's expected that the initial assignment of id number will be done when only one SMkII is connected to the PC at a time.
 

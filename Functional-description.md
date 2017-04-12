@@ -2,7 +2,7 @@ There are few basic functional blocks inside SMkII which it's user should unders
 
 * **MCU** (AT32UC3) - runs the USB Audio class and the I2S/Digital audio port
 * **Adaptive clock source** - a PLL circuit which provides CLK to all parts of the audio subsystem. CLK frequency is controlled by the MCU, either set as fixed value configured by the user, or in adaptive mode based on the state of the audio buffers (buffers getting full - speed up CLK, buffers getting underrun - slow down CLK, just don't loose a sample)
-* **Bi-Directional isolators** - isolate the SMkII from the device under test (**DUT**) connected to the I2S Connector. For CLK signals (Bit-Clock (**BCLK**), Master-Clock (**MCLK**) and Frame-sync (**FSYNC**), the isolators can be set as inputs or outputs or put into high impedance (Hi-Z). [Utility signals](#Utility-signals) are also bi-directional or Hi-Z.For TX signal it can be only output or Hi-Z, for RX always input or Hi-Z. 
+* **Bi-Directional isolators** - isolate the SMkII from the device under test (**DUT**) connected to the I2S Connector. For CLK signals (Bit-Clock (**BCLK**), Master-Clock (**MCLK**) and Frame-sync (**FSYNC**), the isolators can be set as inputs or outputs or put into high impedance (Hi-Z). [Utility signals](#utility-signals) are also bi-directional or Hi-Z.For TX signal it can be only output or Hi-Z, for RX always input or Hi-Z. 
 * **Audio codec & Headphone output** - to allow direct listening of the streamed or recorded signal, and audio codec is included on the board. Codec is Clocked from the internal or external MCLK source. User can switch whether codec is playing back the TX or the RX stream.
 
 ### Detailed explanation
@@ -11,19 +11,19 @@ There are few basic functional blocks inside SMkII which it's user should unders
 
 1. **USB Connector** - USB Mini B type connector. SMkII is a USB HiSpeed device.
 2. **Codec TX/RX switch** - this switch selects source (TX stream or RX stream) for the Headphone output
-3. **I2S Reset** - the button drives the I2S Reset [special signal](#special-signals). LED indicates direction of the I2S signal (Red-In, Green-Out, Off - disabled)
+3. **I2S Reset** - the button drives the I2S Reset [utility signal](#utility-signals). LED indicates direction of the I2S signal (Red-In, Green-Out, Off-HiZ/Disabled)
 4. **Error** - error LED indicates when SMkII enters and error-state. Error message is usually displayed on the LCD. SMkII doesn't perform any actions when in error state and cannot be re-configured until reset. 
-5. **Mute** - the button drives the Mute [special signal](#special-signals). LED indicates direction of the I2S signal (Red-In, Green-Out, Off - disabled)
-6. **TX** - LED indicates data traffic on the TX channel. TX is always Output, therefore LED is always green. 
-7. **RX** - LED indicates data traffic on the RX channel. RX is always Input, therefore LED is always red.
-8. **MCLK Dir** - LED indicated direction of the Master Clock (MCLK) pin on the I2S connector (Red-In, Green-Out, Off - disabled). Note that SMkII doesn't need MCLK for it's basic operation, it's only useful when DUT requires it.
-9. **BCLK Dir** - LED indicated direction of the Bit Clock (BCLK) pin on the I2S connector (Red-In, Green-Out, Off - disabled)
-10. **FSYNC Dir** - LED indicated direction of the Frame Sync (FSYNC) pin on the I2S connector (Red-In, Green-Out, Off - disabled)
+5. **Mute** - the button drives the Mute [utility signal](#utility-signals). LED indicates direction of the I2S signal (Red-In, Green-Out, Off-HiZ/Disabled)
+6. **TX** - LED indicates data traffic on the TX channel. TX is always Output or HiZ, therefore LED is always green or off. 
+7. **RX** - LED indicates data traffic on the RX channel. RX is always Input HiZ, therefore LED is always red or off.
+8. **MCLK Dir** - LED indicated direction of the Master Clock (MCLK) pin on the I2S connector ((Red-In, Green-Out, Off-HiZ/Disabled). Note that SMkII doesn't need MCLK for it's basic operation, it's only useful when DUT requires it.
+9. **BCLK Dir** - LED indicated direction of the Bit Clock (BCLK) pin on the I2S connector (Red-In, Green-Out, Off-HiZ/Disabled)
+10. **FSYNC Dir** - LED indicated direction of the Frame Sync (FSYNC) pin on the I2S connector (Red-In, Green-Out, Off-HiZ/Disabled)
 11. **Reset** - this button performs manual SMkII reset. It's equivalent to a power re-connect. All configured settings which were not saved into persistent memory (EEPROM) will be lost. Settings stored in the persistent memory are re-loaded.
 12. **I2S Connector** - 14 pin connector providing I2S signals, [utility signals](#utility-signals) and external power.
 13. **Connector power control** - LED indicator and switch selecting internal or external power supply for circuits outside the isolated scope. *As a rule of the thumb, the indicator must always be ON for proper operation.* Detailed explanation is provided in section [Isolated inputs/outputs](#isolated-inputsoutputs)
 14. **Volume control** - allows adjustment of headphone output volume in range -79 to 0 dB
-15. **Headphone output** - stereo output with heaphone driver for quick check of the test signals. RX/TX switch (2.) can be used to select source of this signal.
+15. **Headphone output** - stereo output with headphone driver for quick check of the test signals. RX/TX switch (2.) can be used to select source of this signal.
 
 ### Status LCD description
 

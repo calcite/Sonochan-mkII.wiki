@@ -28,3 +28,6 @@ To a PC-Based OS, SMkII looks like a standard USB Audio device. To a device unde
  * Linux/ALSA or
  * Windows 7+, requires [ASIO4ALL](http://www.asio4all.com/) driver or similar to avoid sample alteration in the Windows audio path.
  * Python 2.7 to run the configuration tool
+
+## Recommended Audio SW to work with:
+ * Audacity (on Windows [compiled with ASIO support](http://wiki.audacityteam.org/wiki/ASIO_Audio_Interface))

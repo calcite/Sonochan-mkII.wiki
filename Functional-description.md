@@ -31,7 +31,7 @@ There are few basic functional blocks inside SMkII which it's user should unders
 
 1. **Logical number of the SMkII unit** - this number is configurable via the configuration tool. See [detailed description below](#multiunit-use-with-logical-numbering).
 2. **Firmware version** - version of the FW loaded onto SMkII
-3. **PLL Mode** - as explained [above](#functional-description), SMkII can operate it's internal clock in two basic modes - *Fixed* and *Adaptive*. This line indicated which mode is used currently.
+3. **PLL Mode** - as explained [above](#functional-description), SMkII can operate it's internal clock in two basic modes - *Fixed* and *Auto* (Adaptive). This line indicated which mode is used currently.
 4. **Sampling frequency** - sampling frequency of the currently played audio stream. This value is equal to the FSYNC frequency of the I2S interface. *Sampling frequency cannot be set in configuration settings, it's dependent on the frequency used by the audio editor/playback tool or OS audio path setting.*
 5. **Bit clock multiplier** - information on the multiplier used to produce bit clock (BCLK) frequency from the sampling frequency. The multiplier value can be set in the configuration settings.
 6. **Master clock value** - information on the MCLK frequency used internally by the SMkII. This number can change slightly during audio playback if PLL operates in adaptive mode. This number also changes when sampling frequency is changed in the audio editor. In case SMkII operates as I2S slave and allows MCLK input from DUT, it's better to ignore this value as it **DOES NOT REPRESENT** the actual frequency of the MCLK signal obtained from the DUT.

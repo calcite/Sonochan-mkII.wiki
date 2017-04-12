@@ -1,9 +1,11 @@
 # Sonochan Mk.II Introduction
 
 Sonochan MkII (SMkII in further text) is an USB Audio device designed  with I2S/Digital audio measurement and testing in mind.
+<img src="https://github.com/calcite/Sonochan-mkII/blob/master/DOC/photo/snchn_mkII_complete_in_case_small.jpg" alt="SMkII" style="height: 500px;"/>
 
-It is fork of the [SDR-Widget](https://github.com/borgestrand/sdr-widget) project, but designed as self-contained fully-configurable and somewhat robust measurement equipment.
-The basic idea of SMkII is to provide two following functions:
+It is fork of the [SDR-Widget](https://github.com/borgestrand/sdr-widget) project, but further designed as self-contained fully-configurable and somewhat robust measurement tool.
+
+The basic idea of SMkII is to provide two functions:
 
 1. **Output digital audio stream on it's I2S port output without loosing samples or altering/resampling the original audio source.** For that reason, it can use the adaptive clock generation, changing it's CLK speed based on the status of the buffer.
 

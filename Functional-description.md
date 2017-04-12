@@ -1,5 +1,3 @@
-## Functional description
-
 There are few basic functional blocks inside SMkII which it's user should understand:
 
 * **MCU** (AT32UC3) - runs the USB Audio class and the I2S/Digital audio port

@@ -1,6 +1,6 @@
 ## Connecting Sonochan Mk.II
 
-SMkII can be simply plugged into a PC. It's recognized as a standard USB Audio Class 1 device with name Sonochan mkII #XX, where XX is a logical number of the unit (default is 00).
+SMkII can be simply plugged into a PC. It's recognized as a standard USB Audio Class 1 device with name `Sonochan mkII #XX`, where `XX` is a logical number of the unit (default is `00`).
 
 Connecting SMkII to device under test (DUT) should be equally simple, just connect the ribbon cable to the SMkII's I2S Connector. Make sure the "Connector Power" indicator [[#13|Functional description#detailed-explanation]] is active by either proving external power supply from the DUT, or by bypassing the isolation using the Connector Power switch.
 

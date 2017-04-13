@@ -27,6 +27,6 @@ Naturally, only audio applications supporting ASIO API can then be used to utili
 
 Several SMkIIs can be connected to the same PC to create a multi-channel measurement setup. In such setup, it's possible to run each SMkII with different configuration settings (e.g. one as I2S Master and second as I2S slave) but still in the same multi-channel audio editor. 
 
-To be able to distinguish between individual units for both configuration and also channel assignment in the audio editor, each unit must be assigned an unique number. This number can be [[assigned in the configuration tool]]. 
+To be able to distinguish between individual units for both configuration and also channel assignment in the audio editor, each unit must be assigned an unique number. This number can be [[assigned in the configuration tool|Configuration settings#logical-number-setting]]. 
 
 It's expected that the initial assignment of id number will be done when only one SMkII is connected to the PC at a time.

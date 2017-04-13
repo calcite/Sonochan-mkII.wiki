@@ -4,6 +4,8 @@
 
 [[Functional Description]]
 
+[[Clock operation]]
+
 [[User guide]]
 
 [[Configuration settings]]

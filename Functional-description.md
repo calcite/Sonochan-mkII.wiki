@@ -29,7 +29,7 @@ There are few basic functional blocks inside SMkII which it's user should unders
 
 [[https://github.com/calcite/Sonochan-mkII/blob/master/DOC/drawings/lcd_schema.png|alt=LCD description]]
 
-1. **Logical number of the SMkII unit** - this number is configurable via the configuration tool. See [detailed description below](#multiunit-use-with-logical-numbering).
+1. **Logical number of the SMkII unit** - this number is configurable via the configuration tool. See [[detailed description|User guide#multiunit-use-with-logical-numbering]].
 2. **Firmware version** - version of the FW loaded onto SMkII
 3. **PLL Mode** - as explained [above](#functional-description), SMkII can operate it's internal clock in two basic modes - *Fixed* and *Auto* (Adaptive). This line indicates which mode is used currently.
 4. **Sampling frequency [Hz]** - sampling frequency of the currently played audio stream. This value is equal to the FSYNC frequency of the I2S interface. *Sampling frequency cannot be set in configuration settings, it's dependent on the frequency used by the audio editor/playback tool or OS audio path setting.*
@@ -52,14 +52,6 @@ For connecting two SMkII against each other, a TX/RX wires must be crossed on th
 As SMkII input/output signals are galvanically isolated, it's necessary to provide 3.3V (min 2.7V, max 5,5V) power for the isolated part of the circuit. For fully isolated operation, this power needs to be drawn from the DUT. 
 
 In case DUT doesn't provide power, it's possible to power the isolated circuit from SMkII internal power source and the GND and 3.3V power line become galvanically connected to DUT. In this case the isolation is no longer achieved and it's possible to experience ground loops or USB-related GND noise, depending on the DUT's own circuitry and power source. 
-
-### Multi-unit use with logical numbering
-
-Several SMkIIs can be connected to the same PC to create a multi-channel measurement setup. In such setup, it's possible to run each SMkII with different configuration settings (e.g. one as I2S Master and second as I2S slave) but still in the same multi-channel audio editor. 
-
-To be able to distinguish between individual units for both configuration and also channel assignment in the audio editor, each unit must be assigned an unique number. This number can be assigned in the configuration tool. 
-
-It's expected that the initial assignment of id number will be done when only one SMkII is connected to the PC at a time.
 
 ### Utility signals
 

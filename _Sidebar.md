@@ -3,3 +3,5 @@
 [[Home]]
 
 [[Functional Description]]
+
+[[User guide]]

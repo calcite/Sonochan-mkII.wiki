@@ -40,9 +40,6 @@ For that reason, UAC1 standard defines an optional feedback endpoint (USB logic)
 
 SMkII attempts to use this mechanism every time it's available. While generally supported on Linux, the feedback endpoint implementation on Windows is bad or nonexistent, and therefore cannot be relied upon.
 
-When feedback endpoint mechanism is active, the updated value of `FSYNC`/Sampling frequency is displayed on SMkII LCD [[(#4)|Functional description#status-lcd-description]].
-
-
 ### Adaptive (Auto-tune) PLL
 
 When data stream cannot be controlled on the OS side, it's still possible to avoid buffering problems by directly adjusting the MCLK generator. For that exact reason, SMkII uses a precise Phased-locked loop (PLL) IC for the main clock generation and adjusts it's settings based on the buffer state.

@@ -16,7 +16,7 @@ There are few basic functional blocks inside SMkII which it's user should unders
 5. **Mute** - the button drives the Mute [utility signal](#utility-signals). LED indicates direction of the I2S signal (Red-In, Green-Out, Off-HiZ)
 6. **TX** - LED indicates data traffic on the TX channel. TX is always Output or HiZ, therefore LED is always green or off. 
 7. **RX** - LED indicates data traffic on the RX channel. RX is always Input or HiZ, therefore LED is always red or off.
-8. **MCLK Dir** - LED indicated direction of the MCLK pin on the I2S connector ((Red-In, Green-Out, Off-HiZ/Disabled). Note that SMkII doesn't need MCLK for it's basic operation, it's only useful when DUT requires it.
+8. **MCLK Dir** - LED indicated direction of the MCLK pin on the I2S connector ((Red-In, Green-Out, Off-HiZ/Disabled). Note that SMkII doesn't need MCLK for it's basic operation, it's only useful when DUT requires it. In I2S Slave mode, MCLK is only necessary to keep the headphone output codec running.
 9. **BCLK Dir** - LED indicated direction of the BCLK pin on the I2S connector (Red-In, Green-Out, Off-HiZ/Disabled)
 10. **FSYNC Dir** - LED indicated direction of the FSYNC pin on the I2S connector (Red-In, Green-Out, Off-HiZ/Disabled)
 11. **Reset** - this button performs manual SMkII reset. It's equivalent to a power re-connect. All configured settings which were not saved into persistent memory (EEPROM) will be lost. Settings stored in the persistent memory are re-loaded.

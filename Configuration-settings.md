@@ -3,10 +3,10 @@ An universal configuration utility called *ConCon* is used to configure SMkII. C
 *ConCon* is a multiplatform utility written in Python. A Windows binary is also distributed to simplify the usage. Examples in this document are all Linux-based, but the usage patterns are exactly the same for `python concon.py` and `concon.exe`.
 
 ### Reading existing configuration from SMkII to a file
-    #python concon.py -r config_file.cfg
+    #python concon.py -r -d config_file.cfg
 
 ### Downloading new configuration from a file to SMkII
-    #python concon.py -w config_file.cfg
+    #python concon.py -w -d config_file.cfg
 
 ## Configuration file
 

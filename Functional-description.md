@@ -51,6 +51,8 @@ For connecting two SMkII against each other, a TX/RX wires must be crossed on th
 
 As SMkII input/output signals are galvanically isolated, it's necessary to provide 3.3V (min 2.7V, max 5,5V) power for the isolated part of the circuit. For fully isolated operation, this power needs to be drawn from the DUT. 
 
+[[https://github.com/calcite/Sonochan-mkII/blob/master/DOC/drawings/isolation_schema.png|alt=Isolation schema]]
+
 In case DUT doesn't provide power, it's possible to power the isolated circuit from SMkII internal power source and the GND and 3.3V power line become galvanically connected to DUT. In this case the isolation is no longer achieved and it's possible to experience ground loops or USB-related GND noise, depending on the DUT's own circuitry and power source. 
 
 
